@@ -1,0 +1,47 @@
+DaVinci-Cam v13.1 - Logs & Paths (2026-11-28)
+================================================
+
+Producer daemon log:                 /var/tmp/davincid.log
+Daemon stdout/stderr:                /var/tmp/davincid.out , /var/tmp/davincid.err
+Camera daemon (cameracaptured) log:  /var/mobile/Library/Caches/com.apple.cameracaptured/davinci.log
+applecamerad / Preferences log:      /var/tmp/davinci.log
+Node dump:                           /var/mobile/Library/Caches/com.apple.cameracaptured/davinci_nodes.txt
+Method dump:                         /var/mobile/Library/Caches/com.apple.cameracaptured/davinci_methods.txt
+Prefs (daemon + /var/tmp):           /var/tmp/davinci_prefs.plist
+Prefs (cameracaptured cache):        /var/mobile/Library/Caches/com.apple.cameracaptured/davinci_prefs.plist
+Prefs (Settings pane, rootless):     /var/jb/var/mobile/Library/Preferences/com.davinci.cam.plist
+Prefs (fallback):                    /var/mobile/Library/Preferences/com.davinci.cam.plist
+Install/script logs:                 /var/tmp/davinci_*.log
+Shared frame buffer:                 /var/mobile/Library/Caches/com.apple.cameracaptured/davinci_frames.bin
+
+Current working configuration
+-----------------------------
+Local RTMP:     rtmp://10.191.79.95/live/test
+stillRotation:  90
+videoRotation:  90
+injectAllOutputs: false  (keep OFF; the debug all-outputs mode breaks the graph)
+enableRenderHooks: true
+enableEmitHooks:   false
+enableRescan:      false
+hookOnly: BWImageQueueSinkNode, BWStillImageCoordinatorNode,
+          BWPhotonicEngineNode, BWStillImageScalerNode,
+          BWPhotoEncoderNode, BWStillImageSampleBufferSinkNode,
+          BWSynchronizerNode
+
+Quick checks
+------------
+tail -f /var/tmp/davincid.log
+tail -f /var/mobile/Library/Caches/com.apple.cameracaptured/davinci.log
+od -An -t u8 -j 8 -N 8 /var/mobile/Library/Caches/com.apple.cameracaptured/davinci_frames.bin
+
+Expected in the camera log:
+  === DaVinci-Cam v13.1 ...
+  PREFS: ... srot=90 vrot=90 allOut=0 rh=1 eh=0 rs=0 ...
+  [DC] SHARED reader attached
+  INJECT: ... via BWSynchronizerNode
+  INJECT: ... via BWImageQueueSinkNode
+
+Settings pane
+-------------
+Open Settings -> DaVinci-Cam. Keep "Inject all video outputs (debug)" OFF.
+Use "Restart camera daemons" after changing rotation/targets.
